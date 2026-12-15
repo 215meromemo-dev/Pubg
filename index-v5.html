@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة حساسية ببجي موبايل حسب التليفون والفريمات</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>🎯 حاسبة حساسية ببجي موبايل حسب التليفون والفريمات</h1>
+        <p>اختر تليفونك أو ابدأ بكتابة اسمه لتظهر لك اختيارات سريعة، وحدد الفريمات وأسلوب لعبك لتحصل على أرقام حساسية مناسبة.</p>
+      </div>
+      <div id="phonesCountBadge" class="count-pill">جاري التحميل...</div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. بيانات الجهاز وأسلوب اللعب</h2>
+
+        <div class="field">
+          <label for="brandSelect">الشركة المصنعة</label>
+          <select id="brandSelect"></select>
+        </div>
+
+        <div class="field">
+          <label for="phoneSearch">بحث سريع باسم الموديل (تظهر اختيارات فورية)</label>
+          <div class="search-wrapper">
+            <input
+              type="text"
+              id="phoneSearch"
+              autocomplete="off"
+              placeholder="اكتب مثلاً: سامسونج أو A21s أو ألترا أو نوت أو أيفون..."
+            />
+            <div id="searchSuggestions" class="suggestions-list hidden" role="listbox"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phoneSelect">اختر نوع التليفون</label>
+          <select id="phoneSelect"></select>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="fpsSelect">الفريمات (FPS)</label>
+            <select id="fpsSelect">
+              <option value="30">30 فريم</option>
+              <option value="40">40 فريم</option>
+              <option value="60">60 فريم</option>
+              <option value="90">90 فريم</option>
+              <option value="120">120 فريم</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gyroSelect">الجيروسكوب</label>
+            <select id="gyroSelect">
+              <option value="full">جيروسكوب كامل (Full Gyro)</option>
+              <option value="scope">جيروسكوب عند فتح السكوب</option>
+              <option value="off">بدون جيروسكوب</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sensTypeSelect">نوع الحساسية المطلوبة</label>
+          <select id="sensTypeSelect">
+            <option value="both">الكاميرا والجيروسكوب معاً</option>
+            <option value="camera">حساسية الكاميرا فقط (Camera / ADS)</option>
+            <option value="gyro">حساسية الجيروسكوب فقط (Gyroscope)</option>
+          </select>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="styleSelect">أسلوب اللعب</label>
+            <select id="styleSelect">
+              <option value="balanced">متوازن (قريب + متوسط)</option>
+              <option value="close">هجومي قريب (Close Combat)</option>
+              <option value="long">بعيد ودقة تصويب (Spray / Long)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="weaponSelect">السلاح الأساسي</label>
+            <select id="weaponSelect">
+              <option value="m416">M416</option>
+              <option value="akm">AKM / Beryl</option>
+              <option value="ump">UMP45 / Vector</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="calcBtn" class="btn">احسب الحساسية المناسبة</button>
+      </section>
+
+      <section class="card">
+        <h2>2. الحساسية المقترحة لجهازك</h2>
+
+        <div class="device-summary">
+          <div>
+            <strong id="selectedDeviceTitle">—</strong>
+            <div id="selectedDeviceMeta" style="font-size:0.82rem;color:#94a3b8;">—</div>
+          </div>
+          <span id="selectedFpsTag">—</span>
+        </div>
+
+        <div id="sensOutputGrid" class="sens-grid"></div>
+
+        <button type="button" id="copySensBtn" class="copy-btn">نسخ ملخص الحساسية</button>
+
+        <div class="tip">
+          ملاحظة: هذه الأرقام نقطة بداية محسوبة حسب الفريمات واستجابة الفئة والجيروسكوب، ويمكنك تعديلها بلمسات بسيطة في ساحة التدريب حسب ثبات يدك وحجم شاشتك.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="phones.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
